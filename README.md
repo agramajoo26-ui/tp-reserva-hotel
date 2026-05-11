@@ -1,10 +1,10 @@
-# 🏨 App de Reserva de Hotel - TP Final
+# App de Reserva de Hotel - TP Final
 
 **Alumno:** Gramajo Ana
 **Materia:** Programación III - Tecnicatura Universitaria en Programación (UTN)
 **Descripción:** Sistema Full-Stack para gestión de reservas hoteleras con panel de administrador, autenticación segura y base de datos relacional.
 
-## 🚀 Instalación y Uso
+## Instalación y Uso
 1. Clonar el repositorio.
 2. Ejecutar el script `database.sql` en MySQL (XAMPP).
 3. Instalar las dependencias en la terminal: `npm install`
