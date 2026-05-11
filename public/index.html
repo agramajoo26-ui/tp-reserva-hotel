@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de Hotel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div style="max-width: 800px; margin: 20px auto; background: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="margin: 0; color: #1db954;">PLATAFORMA DE RESERVA DE HOTEL</h3>
+    <div id="menu-usuario">
+        </div>
+</div>
+
+<div class="contenedor">
+    <h1>Sistema de Gestión de Hotel</h1>
+    
+    <h2>Habitaciones Disponibles</h2>
+    <div id="lista-habitaciones">Cargando habitaciones...</div>
+
+    <div id="seccion-reserva" style="display: none;">
+        <h2>Hacer una Reserva</h2>
+        <form id="formulario-reserva">
+            <select id="habitacion_id" required>
+                <option value="">Seleccioná una habitación...</option>
+            </select>
+            
+            <input type="text" id="nombre_cliente" placeholder="Nombre completo del cliente" required>
+            
+            <label for="fecha_ingreso">Fecha de Ingreso:</label>
+            <input type="date" id="fecha_ingreso" required>
+            
+            <label for="fecha_salida">Fecha de Salida:</label>
+            <input type="date" id="fecha_salida" required>
+            
+            <button type="submit">Confirmar Reserva</button>
+        </form>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

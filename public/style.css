@@ -1,0 +1,145 @@
+/* Tipografía limpia y moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --bg-oscuro: #121212;      /* Negro Spotify */
+    --bg-tarjetas: #181818;    /* Gris oscuro para las tarjetas */
+    --bg-hover: #282828;       /* Gris un poco más claro para inputs y hovers */
+    --verde-spotify: #1db954;  /* Verde oficial de Spotify */
+    --verde-brillo: #1ed760;   /* Verde un pelín más claro para cuando pasás el mouse */
+    --texto-blanco: #ffffff;
+    --texto-gris: #b3b3b3;     /* Gris clarito para textos secundarios */
+    --color-admin: #1db954;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-oscuro) !important;
+    color: var(--texto-blanco) !important;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Cajas principales planas y limpias (Sin sombras fluor) */
+.card, .contenedor {
+    background-color: var(--bg-tarjetas) !important;
+    padding: 2.5rem !important;
+    border-radius: 12px !important; /* Bordes un poco más sutiles, no tan redondos */
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important; /* Sombra negra normal, nada de colores */
+}
+
+.card { max-width: 400px; margin-top: 5vh; }
+
+/* Textos y Títulos */
+h1, h2, h3 { color: var(--texto-blanco) !important; text-align: center; font-weight: 700; letter-spacing: -0.5px; }
+label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--texto-gris); font-size: 0.85rem; }
+
+/* INPUTS: Oscuros y limpios */
+input, select {
+    width: 100%;
+    padding: 14px 20px;
+    background-color: var(--bg-hover) !important;
+    border: 1px solid transparent !important;
+    border-radius: 5px !important; /* Cuadrados con borde apenas redondeado */
+    color: var(--texto-blanco) !important;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    transition: border 0.3s ease, background-color 0.3s ease;
+}
+
+/* Foco del input sutil */
+input:focus, select:focus {
+    outline: none;
+    border: 1px solid #727272 !important; /* Borde gris al hacer clic, estilo Spotify */
+    background-color: #333333 !important;
+    box-shadow: none !important; /* CERO resplandor */
+}
+
+/* BOTONES PRINCIPALES: Píldora verde sólida */
+button {
+    width: 100%;
+    padding: 14px 30px !important;
+    background-color: var(--verde-spotify) !important;
+    color: #000000 !important; /* Texto negro sobre verde */
+    border: none !important;
+    border-radius: 50px !important; /* Píldora perfecta */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700 !important;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.2s ease !important;
+    box-shadow: none !important; /* CERO resplandor */
+    margin-top: 10px;
+}
+
+/* Efecto hover estilo Spotify (se agranda un poquito y brilla el color, no la sombra) */
+button:hover {
+    background-color: var(--verde-brillo) !important;
+    transform: scale(1.04); /* Se agranda un 4% al pasar el mouse */
+}
+
+/* Links debajo del Login/Registro */
+.link { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--texto-gris); }
+.link a { color: var(--texto-blanco); text-decoration: underline; font-weight: 600; transition: color 0.2s ease; }
+.link a:hover { color: var(--verde-spotify); }
+
+/* Barra de navegación superior */
+div[style*="max-width: 800px; margin: 20px auto;"] {
+    background-color: var(--bg-tarjetas) !important;
+    border-radius: 12px !important; 
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+    padding: 15px 30px !important;
+    width: 100% !important; /* ESTO ES LO QUE FALTABA PARA SEPARARLOS */
+    box-sizing: border-box !important;
+}
+
+div[style*="max-width: 800px; margin: 20px auto;"] h3 {
+    color: var(--texto-blanco) !important;
+    margin: 0;
+}
+
+/* Lista de Habitaciones (Estilo lista de canciones) */
+.habitacion {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #282828 !important; /* Solo línea separadora abajo */
+    border-radius: 0 !important;
+    padding: 15px 10px !important;
+    margin-bottom: 0 !important;
+    color: var(--texto-blanco);
+    transition: background-color 0.2s ease;
+}
+
+.habitacion:hover {
+    background-color: var(--bg-hover) !important; /* Se pinta el fondo de gris claro al pasar el mouse */
+    border-radius: 8px !important;
+}
+
+/* Tablas del Panel Admin (Súper minimalista) */
+table { width: 100%; border-collapse: collapse; margin-top: 20px; color: var(--texto-gris); font-size: 0.9rem; }
+th { background-color: transparent !important; color: var(--texto-gris) !important; padding: 10px !important; border-bottom: 1px solid #282828 !important; text-align: left; font-weight: 400; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+td { background-color: transparent !important; padding: 15px 10px !important; border-bottom: 1px solid #282828 !important; color: var(--texto-blanco); }
+tr:hover td { background-color: var(--bg-hover) !important; } /* Efecto hover en las filas */
+
+/* Botón cerrar sesión (Sutil para que no pelee con el verde) */
+button[onclick="cerrarSesion()"] {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid #727272 !important;
+}
+button[onclick="cerrarSesion()"]:hover {
+    border-color: #ffffff !important;
+    transform: scale(1.04);
+}

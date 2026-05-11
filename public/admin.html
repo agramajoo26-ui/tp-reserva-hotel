@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - Hotel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="contenedor">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1 style="color: #1db954;">Centro de Control Administrador</h1>
+            <a href="index.html" style="text-decoration: none; font-weight: bold; color: #1db954;">⬅ Volver al Hotel</a>
+        </div>
+        <hr>
+
+        <h2>Reservas Activas</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Cliente</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Estado</th></tr></thead>
+            <tbody id="tabla-reservas"><tr><td colspan="6">Cargando reservas...</td></tr></tbody>
+        </table>
+
+        <h2>Añadir Nueva Habitación</h2>
+        <div class="admin-form">
+            <form id="form-habitacion">
+                <input type="number" id="num_hab" placeholder="Número de Habitación (Ej: 301)" required>
+                <select id="tipo_hab" required>
+                    <option value="">Seleccionar Tipo...</option>
+                    <option value="Simple">Simple</option>
+                    <option value="Doble">Doble</option>
+                    <option value="Suite">Suite</option>
+                </select>
+                <input type="number" id="precio_hab" placeholder="Precio por noche (Ej: 50000)" required>
+                <button type="submit">Guardar Habitación en el Sistema</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('token');
+            if (!token) return window.location.href = 'index.html';
+
+            try {
+                // 1. CARGAR RESERVAS
+                const resReservas = await fetch('/api/reservas', { headers: { 'Authorization': `Bearer ${token}` } });
+                if (!resReservas.ok) {
+                    alert('No tienes permisos de Administrador.');
+                    return window.location.href = 'index.html';
+                }
+                const reservas = await resReservas.json();
+                const tbodyRes = document.getElementById('tabla-reservas');
+                tbodyRes.innerHTML = '';
+                
+                if (reservas.length === 0) tbodyRes.innerHTML = '<tr><td colspan="6">No hay reservas en el sistema.</td></tr>';
+
+                reservas.forEach(r => {
+                    // Damos formato a la fecha para que se vea linda
+                    const fechaIn = new Date(r.fecha_ingreso).toLocaleDateString();
+                    const fechaOut = new Date(r.fecha_salida).toLocaleDateString();
+                    
+                    tbodyRes.innerHTML += `<tr>
+                        <td>#${r.id}</td>
+                        <td>${r.cliente}</td>
+                        <td>N° ${r.numero_habitacion}</td>
+                        <td>${fechaIn}</td>
+                        <td>${fechaOut}</td>
+                        <td><strong>${r.estado.toUpperCase()}</strong></td>
+                    </tr>`;
+                });
+
+                // 2. LÓGICA PARA CREAR HABITACIÓN
+                document.getElementById('form-habitacion').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const datos = {
+                        numero_habitacion: document.getElementById('num_hab').value,
+                        tipo: document.getElementById('tipo_hab').value,
+                        precio: document.getElementById('precio_hab').value
+                    };
+
+                    const resHab = await fetch('/api/habitaciones', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                        body: JSON.stringify(datos)
+                    });
+
+                    const resultado = await resHab.json();
+                    if (resHab.ok) {
+                        alert('✅ ' + resultado.mensaje);
+                        e.target.reset(); // Limpia el formulario
+                    } else {
+                        alert('❌ Error: ' + resultado.mensaje);
+                    }
+                });
+
+            } catch (error) {
+                console.error(error);
+            }
+        });
+    </script>
+</body>
+</html>
